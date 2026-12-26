@@ -1,46 +1,70 @@
 """
 TRAPPING RAIN WATER — REVIEW
 
-Evolution of intuition:
+1. INITIAL INTUITION: COMBINE SMALLER SUBPROBLEMS
 
-1. Initially, I tried to combine the volumes of smaller subproblems.
-   This failed because adding a new wall can change the amount of
-   water trapped above previously processed blocks.
+   I initially tried to derive the total water volume by combining
+   the volumes of smaller subarrays.
 
-2. I then considered a right wall i and the maximum water it could
-   trap above block j+1, using the tallest preceding left wall.
+   However, water trapped in a subarray depends on walls outside it.
+   For example, [3, 0] and [3] individually trap no water, but
+   combining them into [3, 0, 3] traps 3 units.
+
+   Therefore, volume alone is insufficient as a subproblem state.
+
+2. REFINED INTUITION: FIX A RIGHT WALL
+
+   Given a right wall i, determine how much water can be held above
+   each preceding block j+1.
+
+   Choose the tallest wall to the left of block j+1:
 
        L(j) = max(h[k] for 0 <= k <= j)
+
+   The shorter of the two walls determines the water level.
+   Subtract the height of the block itself to obtain the volume:
+
        V(i, j) = max(min(L(j), h[i]) - h[j+1], 0)
 
-3. Summing over all (i, j) pairs caused double counting, while
-   taking the maximum row sum overlooked regions with different
-   right boundaries. Instead, I retained the maximum for each column.
+3. CORRECT AGGREGATION: FIX THE VOLUME ABOVE EACH BLOCK
+
+   Different right walls can produce different estimates of water
+   above the same block.
+
+   - Summing all estimates double counts water above the same block.
+   - Taking the maximum row sum incorrectly assumes that every block
+     shares a common right wall.
+
+   Instead, retain the maximum volume for each individual block:
 
        D(i, j) = max(D(i-1, j), V(i, j))
        Answer = sum(D(n-1, j) for 0 <= j < n-1)
 
-   Maintaining a running left maximum reduced O(n^3) to O(n^2).
+   Maintaining L(j) incrementally gives an O(n^2) solution.
 
-4. The key optimisation was reversing the perspective:
-   Instead of fixing a right wall and evaluating every preceding block,
-   fix a block and identify its optimal right wall.
+4. OPTIMISATION: REVERSE THE PERSPECTIVE
 
-   For a fixed j, V(i, j) is monotonically non-decreasing in h[i].
-   Therefore, selecting the tallest right wall is sufficient.
+   Original question:
+       Given a right wall, how much water can each block hold?
 
-       R(j) = max(h[k] for j <= k < n)
+   Revised question:
+       Given a block, which right wall maximises its water volume?
 
-       Answer = sum(max(min(L(j), R(j+1)) - h[j+1], 0)
-                    for 0 <= j < n-1)
+   For a fixed j, both L(j) and h[j+1] are constant.
+   Since V(i, j) is monotonically non-decreasing in h[i], only the
+   tallest right wall needs to be considered.
 
-5. Precompute the right maxima by traversing backwards, and maintain
-   the left maximum while traversing forwards.
+       R(j+1) = max(h[i] for j < i < n)
+
+       V(j) = max(min(L(j), R(j+1)) - h[j+1], 0)
+       Answer = sum(V(j) for 0 <= j < n-1)
+
+   Both maxima can be computed incrementally:
 
        L(j) = max(L(j-1), h[j])
        R(j) = max(R(j+1), h[j])
 
-   Final complexity: O(n) time, O(n) space.
+   Complexity: O(n) time, O(n) space.
 
 GENERAL TECHNIQUES TO REMEMBER:
 
