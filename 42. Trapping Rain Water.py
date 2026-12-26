@@ -525,6 +525,77 @@ GENERAL TECHNIQUES AND PATTERNS TO REMEMBER
     can be simplified to eliminate unnecessary computation entirely.
 """
 
+"""
+COGNITIVE ANALYSIS — TRAPPING RAIN WATER
+
+My problem-solving mentality:
+    I rely on iterative refinement: formulate a candidate solution,
+    test it, identify failures and modify it. I reason more effectively
+    when abstract relationships are represented concretely through
+    equations, examples or tables.
+
+    However, I spend too much time refining an existing mental model
+    rather than exploring alternative models.
+
+Cognitive strengths:
+    - Deductive reasoning once the correct abstraction is established.
+    - Learning through counterexamples and iterative refinement.
+    - Connecting mathematical formulations with implementations.
+    - Recognising overlapping computations and incremental optimisations.
+
+Cognitive limitations:
+    - Mental anchoring: remaining attached to the initial formulation.
+    - Local search bias: modifying individual components rather than
+      reconsidering the overall approach.
+    - Representational rigidity: not changing representations early enough.
+    - Procedural bias: focusing on computation rather than the mathematical
+      properties that could eliminate computation.
+    - Weak metacognitive monitoring: insufficiently assessing whether
+      the current reasoning process is making meaningful progress.
+
+How to improve my cognitive ability:
+
+    1. Cognitive flexibility:
+       Deliberately approach a problem from multiple perspectives.
+       Reverse variables, traversal directions and assumptions.
+
+    2. Abstract reasoning:
+       Derive the governing mathematical relationships before choosing
+       an algorithmic technique.
+
+    3. Representational fluency:
+       Practise translating between equations, tables, diagrams,
+       concrete examples and code.
+
+    4. Critical reasoning:
+       Actively construct counterexamples to my own hypotheses instead
+       of relying on external validation.
+
+    5. Structural reasoning:
+       Identify monotonicity, invariants, independence and overlapping
+       computations before optimising implementation details.
+
+    6. Metacognitive control:
+       Every 5-10 minutes, ask whether I am gaining new information
+       or merely repeating variations of the same idea.
+       If progress stalls, change the representation or perspective.
+
+    7. Pattern recognition:
+       After solving each problem, extract its reusable reasoning
+       technique. Practise retrieving and applying it to unfamiliar
+       problems rather than memorising the original solution.
+
+    8. Reasoning efficiency:
+       Practise under time constraints and measure time taken to reach
+       the correct abstraction, not merely time taken to finish coding.
+
+Core objective:
+    Develop the ability to rapidly generate, evaluate and switch
+    between mental models rather than exhaustively refining one.
+
+    Think deeply when necessary, but broadly before thinking deeply.
+"""
+
 class Solution:
     def trap(self, height: list[int]) -> int:
         vol_cache = []
