@@ -526,74 +526,53 @@ GENERAL TECHNIQUES AND PATTERNS TO REMEMBER
 """
 
 """
-COGNITIVE ANALYSIS — TRAPPING RAIN WATER
+METACOGNITIVE REVIEW
 
-My problem-solving mentality:
-    I rely on iterative refinement: formulate a candidate solution,
-    test it, identify failures and modify it. I reason more effectively
-    when abstract relationships are represented concretely through
-    equations, examples or tables.
+My primary limitation in this problem was not intellectual laziness,
+but inefficient direction and evaluation of intellectual effort.
 
-    However, I spend too much time refining an existing mental model
-    rather than exploring alternative models.
+I actively generated and refined hypotheses, but outsourced much of
+their validation to ChatGPT. This created a prolonged cycle of
+proposing formulas, receiving counterexamples and modifying them.
 
-Cognitive strengths:
-    - Deductive reasoning once the correct abstraction is established.
-    - Learning through counterexamples and iterative refinement.
-    - Connecting mathematical formulations with implementations.
-    - Recognising overlapping computations and incremental optimisations.
+Instead of independently challenging my assumptions, I relied on
+external feedback to identify weaknesses in my reasoning.
 
-Cognitive limitations:
-    - Mental anchoring: remaining attached to the initial formulation.
-    - Local search bias: modifying individual components rather than
-      reconsidering the overall approach.
-    - Representational rigidity: not changing representations early enough.
-    - Procedural bias: focusing on computation rather than the mathematical
-      properties that could eliminate computation.
-    - Weak metacognitive monitoring: insufficiently assessing whether
-      the current reasoning process is making meaningful progress.
+HOW TO IMPROVE:
 
-How to improve my cognitive ability:
+1. Independent validation:
+   Before seeking feedback, ask:
+       - Why should my formulation work?
+       - What assumptions does it depend on?
+       - Can I construct a counterexample?
 
-    1. Cognitive flexibility:
-       Deliberately approach a problem from multiple perspectives.
-       Reverse variables, traversal directions and assumptions.
+2. Establish correctness:
+       - Empirical testing: Does it work on concrete examples?
+       - Adversarial testing: Can I find a counterexample?
+       - Mathematical proof: Why must it work for all valid inputs?
 
-    2. Abstract reasoning:
-       Derive the governing mathematical relationships before choosing
-       an algorithmic technique.
+3. Cognitive flexibility:
+   When repeated refinements fail, challenge the underlying mental
+   model rather than continuing to modify individual components.
 
-    3. Representational fluency:
-       Practise translating between equations, tables, diagrams,
-       concrete examples and code.
+4. Metacognitive monitoring:
+   Every 5-10 minutes, ask:
+       - Am I making meaningful progress?
+       - What have I conclusively established?
+       - Which assumptions have I not questioned?
+       - Should I change my perspective or representation?
 
-    4. Critical reasoning:
-       Actively construct counterexamples to my own hypotheses instead
-       of relying on external validation.
+5. Effective use of AI:
+   Instead of asking "Is my solution correct?", present the solution,
+   its justification and attempted counterexamples. Use AI to challenge
+   reasoning rather than replace independent validation.
 
-    5. Structural reasoning:
-       Identify monotonicity, invariants, independence and overlapping
-       computations before optimising implementation details.
+KEY TAKEAWAY:
+   Intellectual effort is not equivalent to reasoning efficiency.
+   Develop the ability to generate, challenge and revise mental models
+   independently.
 
-    6. Metacognitive control:
-       Every 5-10 minutes, ask whether I am gaining new information
-       or merely repeating variations of the same idea.
-       If progress stalls, change the representation or perspective.
-
-    7. Pattern recognition:
-       After solving each problem, extract its reusable reasoning
-       technique. Practise retrieving and applying it to unfamiliar
-       problems rather than memorising the original solution.
-
-    8. Reasoning efficiency:
-       Practise under time constraints and measure time taken to reach
-       the correct abstraction, not merely time taken to finish coding.
-
-Core objective:
-    Develop the ability to rapidly generate, evaluate and switch
-    between mental models rather than exhaustively refining one.
-
-    Think deeply when necessary, but broadly before thinking deeply.
+   Become my own rigorous critic before seeking external feedback.
 """
 
 class Solution:
