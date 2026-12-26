@@ -3,66 +3,117 @@ TRAPPING RAIN WATER — REVIEW
 
 1. INITIAL INTUITION: COMBINE SMALLER SUBPROBLEMS
 
-   I initially tried to derive the total water volume by combining
-   the volumes of smaller subarrays.
+   Base case:
+       vol(i) = volume of water for one block
 
-   However, water trapped in a subarray depends on walls outside it.
-   For example, [3, 0] and [3] individually trap no water, but
-   combining them into [3, 0, 3] traps 3 units.
+   Proposed recurrence:
+       max(vol(i), vol(i) + vol(j)), 0 < j < i < n
 
-   Therefore, volume alone is insufficient as a subproblem state.
+   This failed because the volume of smaller subarrays cannot simply
+   be combined. Introducing a new wall can create additional trapped
+   water above previously considered blocks.
 
-2. REFINED INTUITION: FIX A RIGHT WALL
 
-   Given a right wall i, determine how much water can be held above
-   each preceding block j+1.
+2. REFINED INTUITION: COMPUTE VOLUME USING TWO BOUNDARIES
 
-   Choose the tallest wall to the left of block j+1:
+   Initially, I considered the two adjacent walls:
 
-       L(j) = max(h[k] for 0 <= k <= j)
+       vol(i) = min(height[i-1], height[i+1]) * 1
 
-   The shorter of the two walls determines the water level.
-   Subtract the height of the block itself to obtain the volume:
+   However, the water level is not the water volume. The height of
+   the block itself must be subtracted. Also, the boundaries need
+   not be adjacent.
 
-       V(i, j) = max(min(L(j), h[i]) - h[j+1], 0)
+   This led to my revised formula:
 
-3. CORRECT AGGREGATION: FIX THE VOLUME ABOVE EACH BLOCK
+       V(i, j) = max(
+           min(max(height[0 ... j]), height[i]) - height[j+1],
+           0
+       )
 
-   Different right walls can produce different estimates of water
-   above the same block.
+       0 < i < n, 0 <= j < i
 
-   - Summing all estimates double counts water above the same block.
-   - Taking the maximum row sum incorrectly assumes that every block
-     shares a common right wall.
+   Given a right wall i:
+       - max(height[0 ... j]) identifies the tallest left wall.
+       - min(...) determines the water level above block j+1.
+       - Subtract height[j+1] to obtain the trapped volume.
 
-   Instead, retain the maximum volume for each individual block:
+
+3. DETERMINE THE CORRECT AGGREGATION
+
+   Treat i as the row and j as the column of a table.
+
+   My successive attempts were:
+
+       a. Sum all entries:
+          Double counts water above the same block.
+
+       b. Take the maximum of all entries:
+          Accounts for only one block.
+
+       c. Sum the last row:
+          Assumes the last wall is the optimal right wall.
+
+       d. Take the maximum row sum:
+          Assumes all blocks share the same optimal right wall.
+
+       e. Take the running maximum of each column, then the
+          maximum row sum:
+          Correct, because each block has its own optimal right wall.
+
+   Therefore, my recurrence became:
 
        D(i, j) = max(D(i-1, j), V(i, j))
-       Answer = sum(D(n-1, j) for 0 <= j < n-1)
 
-   Maintaining L(j) incrementally gives an O(n^2) solution.
+       Answer = max_i(sum_j(D(i, j)))
+
+   Since each column is monotonically non-decreasing across rows:
+
+       Answer = sum_j(D(n-1, j))
+
+   Maintaining max(height[0 ... j]) incrementally reduced the
+   complexity from O(n^3) to O(n^2).
+
 
 4. OPTIMISATION: REVERSE THE PERSPECTIVE
 
-   Original question:
-       Given a right wall, how much water can each block hold?
+   Original intuition:
+       Given right wall i, compute the water volume above every
+       preceding block j+1.
 
-   Revised question:
-       Given a block, which right wall maximises its water volume?
+   Revised intuition:
+       Given block j+1, identify the right wall i that maximises
+       its water volume.
 
-   For a fixed j, both L(j) and h[j+1] are constant.
-   Since V(i, j) is monotonically non-decreasing in h[i], only the
-   tallest right wall needs to be considered.
+   Starting from my existing formula:
 
-       R(j+1) = max(h[i] for j < i < n)
+       max_i(V(i, j))
+         = max_i(max(
+               min(max(height[0 ... j]), height[i]) - height[j+1],
+               0
+           ))
 
-       V(j) = max(min(L(j), R(j+1)) - h[j+1], 0)
-       Answer = sum(V(j) for 0 <= j < n-1)
+   For fixed j, max(height[0 ... j]) and height[j+1] are constants.
+   The expression is monotonically non-decreasing in height[i].
 
-   Both maxima can be computed incrementally:
+   Hence, instead of evaluating every i and taking the maximum,
+   directly choose the maximum height[i]:
 
-       L(j) = max(L(j-1), h[j])
-       R(j) = max(R(j+1), h[j])
+       max_i(V(i, j))
+         = max(
+               min(max(height[0 ... j]), max(height[j+1 ... n-1]))
+               - height[j+1],
+               0
+           )
+
+   The left and right maxima can be computed incrementally:
+
+       L(j) = max(L(j-1), height[j])
+       R(j) = max(R(j+1), height[j])
+
+   Final formulation:
+
+       Answer = sum_j(max(min(L(j), R(j+1)) - height[j+1], 0))
 
    Complexity: O(n) time, O(n) space.
 
